@@ -1,0 +1,172 @@
+# Inoreader RAG Export Configuration
+# Folder names must match your Inoreader folder names exactly.
+# Run `python scripts/list_feeds.py` to see your actual folder/feed names.
+
+# How many days back to export (default)
+default_days: 7
+
+# Maximum articles per folder per export
+max_articles_per_folder: 100
+
+# Output directory for markdown files
+output_dir: output
+
+# ---------------------------------------------------------------
+# POEM PIPELINE FOLDERS
+# Only these folders are read by scripts/curate.py and scripts/poem.py.
+# Career folders (Data Engineering, Job Intel, etc.) are excluded.
+# ---------------------------------------------------------------
+poem_folders:
+  - "Trending"
+  - "World Stage"
+  - "Tech & Society"
+  - "Science & Ideas"
+  - "Culture & Society"
+  - "Daily Brief"
+  - "Climate & Energy"
+
+# Folders to export (mapped from your Inoreader dashboard)
+# Each folder becomes one markdown file in the output directory.
+folders:
+
+  # ---------------------------------------------------------------
+  # CLIMATE & ENERGY — dedicated climate/energy folder
+  # ---------------------------------------------------------------
+  - name: "Climate & Energy"
+    output_file: "climate-energy.md"
+    description: "Climate science, clean energy transition, and oil/energy geopolitics"
+
+  # ---------------------------------------------------------------
+  # TRENDING — Reddit top posts (engagement-ranked by real humans)
+  # ---------------------------------------------------------------
+  - name: "Trending"
+    output_file: "trending.md"
+    description: "Reddit top posts ranked by engagement — what people are actually reading today"
+
+  # ---------------------------------------------------------------
+  # WORLD STAGE — global news, geopolitics, diplomacy
+  # ---------------------------------------------------------------
+  - name: "World Stage"
+    output_file: "world-stage.md"
+    description: "Global news and geopolitics — BBC, Al Jazeera, Reuters, NPR, Foreign Policy, Politico"
+
+  # ---------------------------------------------------------------
+  # TECH & SOCIETY — tech culture for a general audience
+  # ---------------------------------------------------------------
+  - name: "Tech & Society"
+    output_file: "tech-society.md"
+    description: "How technology reshapes culture and power — Wired, MIT Tech Review, The Verge, Rest of World, Platformer"
+
+  # ---------------------------------------------------------------
+  # SCIENCE & IDEAS — discoveries and ideas reshaping the world
+  # ---------------------------------------------------------------
+  - name: "Science & Ideas"
+    output_file: "science-ideas.md"
+    description: "Science, research, and ideas — Quanta, Scientific American, Nature, Nautilus, STAT News"
+
+  # ---------------------------------------------------------------
+  # CULTURE & SOCIETY — arts, society, economics as storytelling
+  # ---------------------------------------------------------------
+  - name: "Culture & Society"
+    output_file: "culture-society.md"
+    description: "Culture, society, and economics — The Atlantic, The New Yorker, Vox, NPR, Axios, Planet Money"
+
+  # ---------------------------------------------------------------
+  # DAILY BRIEF — high-signal aggregators: Bloomberg, The Information,
+  # Washington Technology, Wall Street Breakfast, GovCon Wire, Potomac Tech Wire
+  # ---------------------------------------------------------------
+  - name: "Daily Brief"
+    output_file: "daily-brief.md"
+    description: "High-signal daily digest: Bloomberg Tech, The Information, Wall Street Breakfast, GovCon Wire, Potomac Tech Wire"
+
+  # ---------------------------------------------------------------
+  # GOVCON & DEFENSE — filter out C-SPAN video clips (no text content)
+  # and pure YouTube content; keep substantive news and analysis
+  # ---------------------------------------------------------------
+  - name: "GovCon and Defense"
+    output_file: "govcon-and-defense.md"
+    description: "Federal contracting, defense tech, GovCon industry news"
+    sources_exclude:
+      - "C-SPAN"
+
+  # ---------------------------------------------------------------
+  # DATA ENGINEERING & CLOUD
+  # Hacker News is broad — exclude clearly off-topic articles
+  # ---------------------------------------------------------------
+  - name: "Data Engineering & Cloud"
+    output_file: "data-engineering-cloud.md"
+    description: "Data engineering, cloud platforms, Python, SQL, dbt, Spark, Kafka, AI/ML"
+    keywords_exclude:
+      - "march madness"
+      - "plant-based"
+      - "recipe"
+      - "nfl"
+      - "nba"
+      - "mlb"
+      - "soccer"
+      - "pardon"
+      - "bankruptcy"
+
+  # ---------------------------------------------------------------
+  # DMV PULSE — filter aggressively; only local tech/business signal
+  # ---------------------------------------------------------------
+  - name: "DMV Pulse"
+    output_file: "dmv-pulse.md"
+    description: "DC/Maryland/Virginia local tech, business, and data center news"
+    keywords_include:
+      - "tech"
+      - "data center"
+      - "hiring"
+      - "startup"
+      - "federal"
+      - "contract"
+      - "arlington"
+      - "reston"
+      - "tysons"
+      - "capital one"
+      - "amazon"
+      - "aws"
+      - "costar"
+      - "ai"
+      - "cloud"
+      - "layoff"
+      - "economy"
+      - "market"
+      - "manufacturing"
+      - "cannabis"
+      - "virginia business"
+    keywords_exclude:
+      - "march madness"
+      - "sports bar"
+      - "wind advisory"
+      - "weather"
+      - "traffic"
+
+  # ---------------------------------------------------------------
+  # JOB INTEL — correct name was "Job Intel" not "10_Job_Intel"
+  # ---------------------------------------------------------------
+  - name: "Job Intel"
+    output_file: "job-intel.md"
+    description: "Job market intelligence, hiring trends, salary data, DMV data engineering roles"
+
+  # ---------------------------------------------------------------
+  # PERSONAL FINANCE
+  # ---------------------------------------------------------------
+  - name: "Personal Finance"
+    output_file: "personal-finance.md"
+    description: "Personal finance, investing, FIRE — Bogleheads, Monevator, Of Dollars and Data, Financial Times Markets"
+
+  # ---------------------------------------------------------------
+  # TARGET EMPLOYERS
+  # Netflix, Airbnb, Spotify, Uber engineering blogs + Google News
+  # alerts for Capital One, Navy Federal, CoStar, Steampunk
+  # ---------------------------------------------------------------
+  - name: "Target Employers"
+    output_file: "target-employers.md"
+    description: "Engineering blogs and news from Capital One, Navy Federal, CoStar, and other target employers"
+
+# System tags to also export (optional)
+system_streams:
+  - stream_id: "user/-/state/com.google/starred"
+    output_file: "starred-articles.md"
+    description: "Articles you've starred across all feeds"
